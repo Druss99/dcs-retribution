@@ -37,7 +37,8 @@
     "Boat Schnellboot type S130"
   ],
   "air_defense_units": [
-    "VAP VC ZiS-150 AA Type 96"
+    "VAP VC ZiS-150 AA Type 96",
+    "[VWV] DShK HMG"
   ],
   "requirements": {
     "Vietnam War Vessels (includes VAP assets)": "https://github.com/tspindler-cms/tetet-vwv/releases"

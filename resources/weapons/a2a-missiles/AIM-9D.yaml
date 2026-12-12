@@ -3,3 +3,4 @@ year: 1965
 fallback: AIM-9B
 clsids:
   - "{AIM-9D}"
+  - "{F8_AIM-9D}"   # AIM-9D Sidewinder IR AAM (VWV F-8)

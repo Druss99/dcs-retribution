@@ -132,7 +132,7 @@ local unitPayloads = {
 				},
 				[8]=
 				{
-					["CLSID"]="{AV8BNA_AERO1D}",
+					["CLSID"]="{A7E_AERO1D}",
 					["num"]=8
 				},
 				[9]=
@@ -306,7 +306,7 @@ local unitPayloads = {
 				},
 				[8]=
 				{
-					["CLSID"]="{AV8BNA_AERO1D}",
+					["CLSID"]="{A7E_AERO1D}",
 					["num"]=8
 				},
 				[9]=

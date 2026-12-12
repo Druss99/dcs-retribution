@@ -58,6 +58,10 @@ class ShipUnitType(UnitType[Type[ShipType]]):
     def _migrator() -> Dict[str, str]:
         return {
             "[CH] Project 22160 Patrol Ship": "Project 22160 Patrol Ship [CH]",
+            # Vietnam War Vessels 3.4.0
+            "USS The Sullivans (DD-537)": "[VWV] DD-446 USS Radford",
+            "[VWV] IX514": "VAP - US Sea Float Barge",
+            "[VWV] IX514 (unarmed)": "VAP - US Sea Float Barge",
         }
 
     @classmethod

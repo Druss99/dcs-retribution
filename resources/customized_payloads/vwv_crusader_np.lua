@@ -59,16 +59,6 @@ local unitPayloads = {
 				{
 					["CLSID"]="{AIM-9D}",
 					["num"]=4
-				},
-				[5]=
-				{
-					["CLSID"]="{Mk-82_IMER_4_L}",
-					["num"]=2
-				},
-				[6]=
-				{
-					["CLSID"]="{Mk-82_IMER_4_R}",
-					["num"]=5
 				}
 			},
 			["tasks"]=

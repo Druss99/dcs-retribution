@@ -43,6 +43,7 @@ class MigrationUnpickler(pickle.Unpickler):
             self._handle_ch_russian_assets,
             self._handle_ch_usa_assets,
             self._handle_ch_ukraine_assets,
+            self._handle_vwv_assets,
             self._handle_su30,
             self._handle_misc,
         ]
@@ -273,6 +274,23 @@ class MigrationUnpickler(pickle.Unpickler):
             )
 
             return getattr(ukrainemilitaryassetspack, "CH_" + name, None)
+        return None
+
+    def _handle_vwv_assets(self, module: str, name: str) -> Any:
+        """Vietnam War Vessels 3.4.0 replaced DD-731 Maddox with its Tonkin Incident
+        version, and dropped DD-537 The Sullivans and both IX514 barges."""
+        if module != "pydcs_extensions.vietnamwarvessels.vietnamwarvessels":
+            return None
+        replacements = {
+            "USS_Maddox": "USS_Maddox_T",
+            "USS_The_Sullivans": "USS_Radford",
+            "IX514": "vap_us_seafloat",
+            "IX514_Unarmed": "vap_us_seafloat",
+        }
+        if name in replacements:
+            from pydcs_extensions.vietnamwarvessels import vietnamwarvessels
+
+            return getattr(vietnamwarvessels, replacements[name])
         return None
 
     def _handle_su30(self, module: str, name: str) -> Any:

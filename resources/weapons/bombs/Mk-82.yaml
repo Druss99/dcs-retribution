@@ -113,8 +113,8 @@ clsids:
   - "{AUF2_MK82}"   # AUF 2 - 2 x Mk-82 - 500lb GP Bomb LD
   - "{CLB4_MK82}"   # CLB 4 - 4 x Mk-82 - 500lb GP Bomb LD
   - "{Mk82AIR}"   # Mk-82 AIR Ballute - 500lb GP Bomb HD
-  - "{Mk-82_IMER_4_L}"   # 4 x Mk-82 - 500 lbs GP Bomb HD (IMER)
-  - "{Mk-82_IMER_4_R}"   # 4 x Mk-82 - 500 lbs GP Bomb HD (IMER)
+  - "{SB_F8_BRU_41A_M82_4 Lt}"   # BRU-41A with 4 x Mk-82 - 500lb GP Bomb HD Left
+  - "{SB_F8_BRU_41A_M82_4 Rt}"   # BRU-41A with 4 x Mk-82 - 500lb GP Bomb HD Right
   - "{1C97B4A0-AA3B-43A8-8EE7-D11071457185}"   # MER6 with 6 x Mk-82 - 500lb GP Bombs LD
   - "{BRU42_1X_MK-82}"   # BRU-42 with 1 x Mk-82 - 500lb GP Bomb LD
   - "{BRU42_2X_MK-82_L}"   # BRU-42 with 2 x Mk-82 - 500lb GP Bomb LD
@@ -138,6 +138,7 @@ clsids:
   - "{HB_A6E_MK82SE_MER_6x}"   # 6x Mk-82 Snakeye - 500lb GP Bomb HD (MER)
   - "{HB_F4E_MK-82_Snakeye_6x}"   # 6x Mk-82 Snakeye - 500lb GP Bomb HD (MER)
   - "{BRU41_6X_MK-82}"   # BRU-41A with 6 x Mk-82 - 500lb GP Bomb LD
+  - "{b57g_bay_mk82}"   # 6 x Mk-82 - 500lb GP Bomb LD (VWV B-57G bay)
   - "{Mk-82 Snakeye_TER_2_L}"   # 2 x Mk-82 Snakeye - 500lb GP Bomb HD (TER)
   - "{Mk-82 Snakeye_TER_2_R}"   # 2 x Mk-82 Snakeye - 500lb GP Bomb HD (TER)
   - "{Mk-82 Snakeye_TER_3_C}"   # 3 x Mk-82 Snakeye - 500lb GP Bomb HD (TER)
@@ -146,8 +147,8 @@ clsids:
   - "{CLB4_MK82S}"   # CLB 4 - 4 x Mk-82 Snakeye - 500lb GP Bomb HD
   - "{HB_F4E_MK-82AIR_2x}"   # 2x Mk-82 AIR Ballute - 500lb GP Bomb HD (TER)
   - "{HB_F4E_MK-82AIR_3x}"   # 3x Mk-82 AIR Ballute - 500lb GP Bomb HD (TER)
-  - "{Mk-82_Snakeye_IMER_4_L}"   # 4 x Mk-82 Snakeye - 500 lbs GP Bomb HD (IMER)
-  - "{Mk-82_Snakeye_IMER_4_R}"   # 4 x Mk-82 Snakeye - 500 lbs GP Bomb HD (IMER)
+  - "{SB_F8_BRU_41A_M82SE_4 Lt}"   # BRU-41A with 4 x Mk-82 Snakeye - 500lb GP Bomb HD Left
+  - "{SB_F8_BRU_41A_M82SE_4 Rt}"   # BRU-41A with 4 x Mk-82 Snakeye - 500lb GP Bomb HD Right
   - "{HB_F4E_MK-82AIR_6x}"   # 6x Mk-82 AIR Ballute - 500lb GP Bomb HD (MER)
   - "{CBM_Mk82AIR}"   # CBM - 28 x Mk-82 AIR Ballute - 500lb GP Bomb HD
   - "{HSAB_Mk82AIR}"   # HSAB - 9 x Mk-82 AIR Ballute - 500lb GP Bomb HD

@@ -46,7 +46,8 @@
     "ZSU-57-2 'Sparka'",
     "AAA ZU-23 Emplacement",
     "ZU-23 on Ural-375",
-    "ZSU-23-4 Shilka"
+    "ZSU-23-4 Shilka",
+    "[VWV] DShK HMG"
   ],
   "requirements": {
     "Vietnam War Vessels (includes VAP assets)": "https://github.com/tspindler-cms/tetet-vwv/releases"

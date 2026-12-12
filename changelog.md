@@ -36,6 +36,7 @@
 * **[Campaign]** New campaign: Germany - Fulda Gap 1985 (Cold War Germany map), by RetLab, built on Starfire's Crossing the Rubicon, SAM sites from Carsten's Cold War Germany Framework
 * **[Campaign]** New campaign: Afghanistan - Red Bear 1985, by RetLab, with scenery targets from Starfire's Graveyard of Empires and Clash of the Titans
 * **[Campaign]** New campaign: Germany - Northern Shield 1988 (Cold War Germany map), by RetLab, built on Starfire's Crossing the Rubicon, SAM sites from Carsten's Cold War Germany Framework
+* **[Modding]** Update Vietnam War Vessels to v3.4.0: adds the B-57G (AI only, no default payloads yet), more destroyers and escorts (DD-446 Radford, DD-719 Epperson, DD-830 Everett F. Larson, DE-1041 Bradley, DE-1048 Sample, DEG-1 Brooke), support ships, sampans and a DShK HMG. Static objects (buildings, cargo, FARP pads, props) are no longer part of the extension. DD-731 Maddox now uses the mod's Tonkin Incident version. The mod dropped DD-537 The Sullivans (replaced by DD-446 Radford) and the IX514 barges, and no longer uses A-4E-C weapons. Old saves migrate the removed ships and the F-8 and A-1 stores that got new IDs; reset custom loadouts on VWV aircraft that still carry A-4E-C stores.
 
 ## Fixes
 * **[Mission Generation]** A payload with an empty pylon was thrown away whole and the aircraft was planned carrying nothing at all: the Tornado IDS strike fit leaves four stations free, so a Tornado sent on a strike flew with no bombs.

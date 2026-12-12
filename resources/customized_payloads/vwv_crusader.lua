@@ -12,12 +12,12 @@ local unitPayloads = {
 			{
 				[1]=
 				{
-					["CLSID"]="{Mk-82_IMER_4_L}",
+					["CLSID"]="{SB_F8_BRU_41A_M82_4 Lt}",
 					["num"]=1
 				},
 				[2]=
 				{
-					["CLSID"]="{Mk-82_IMER_4_R}",
+					["CLSID"]="{SB_F8_BRU_41A_M82_4 Rt}",
 					["num"]=6
 				},
 				[3]=
@@ -45,30 +45,20 @@ local unitPayloads = {
 			{
 				[1]=
 				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=1
-				},
-				[2]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=6
-				},
-				[3]=
-				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=3
 				},
-				[4]=
+				[2]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=4
 				},
-				[5]=
+				[3]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=2
 				},
-				[6]=
+				[4]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=5
@@ -88,30 +78,20 @@ local unitPayloads = {
 			{
 				[1]=
 				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=1
-				},
-				[2]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=6
-				},
-				[3]=
-				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=3
 				},
-				[4]=
+				[2]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=4
 				},
-				[5]=
+				[3]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=2
 				},
-				[6]=
+				[4]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=5
@@ -130,30 +110,20 @@ local unitPayloads = {
 			{
 				[1]=
 				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=1
-				},
-				[2]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=6
-				},
-				[3]=
-				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=3
 				},
-				[4]=
+				[2]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=4
 				},
-				[5]=
+				[3]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=2
 				},
-				[6]=
+				[4]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=5
@@ -172,30 +142,20 @@ local unitPayloads = {
 			{
 				[1]=
 				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=1
-				},
-				[2]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=6
-				},
-				[3]=
-				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=3
 				},
-				[4]=
+				[2]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=4
 				},
-				[5]=
+				[3]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=2
 				},
-				[6]=
+				[4]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=5
@@ -214,30 +174,20 @@ local unitPayloads = {
 			{
 				[1]=
 				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=1
-				},
-				[2]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=6
-				},
-				[3]=
-				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=3
 				},
-				[4]=
+				[2]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=4
 				},
-				[5]=
+				[3]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=2
 				},
-				[6]=
+				[4]=
 				{
 					["CLSID"]="{AIM-9B}",
 					["num"]=5

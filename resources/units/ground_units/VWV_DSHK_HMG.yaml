@@ -1,0 +1,9 @@
+class: AAA
+description: The DShK is a Soviet 12.7 mm heavy machine gun, used by North Vietnamese and Viet Cong forces against low-flying aircraft and helicopters.
+introduced: 1938
+manufacturer: Degtyaryov
+origin: USSR
+price: 2
+role: Heavy Machine Gun
+variants:
+  "[VWV] DShK HMG": null

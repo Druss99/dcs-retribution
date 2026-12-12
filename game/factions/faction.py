@@ -698,20 +698,13 @@ class Faction:
             self.remove_ship("Destroyer_carrier")
         # vietnamwarvessels
         if not mod_settings.vietnamwarvessels:
-            self.remove_ship("PBR_MKII")  # "[VWV] Patrol Boat, River MkII"
-            self.remove_ship("USS_Sumner")  # "[VWV] DD-692 USS Allen M. Sumner"
-            self.remove_ship("USS_Fletcher")  # "USS Fletcher FRAM II Destroyer"
-            self.remove_ship("USS_Laffey")  # "[VWV] DD-724 USS Laffey"
-            self.remove_ship("USS_Maddox")  # "USS Maddox (DD-731)"
-            self.remove_ship("USS_The_Sullivans")  # "USS The Sullivans (DD-537)"
-            self.remove_ship("P4")  # "P 4 Torpedo Boat"
             self.remove_ship("ATCH")  # "[VWV] ATC(H) Tango"
             self.remove_ship("ATCH_Heavy")  # "[VWV] ATC(H) Tango Heavy"
             self.remove_ship("CCB")  # "[VWV] CCB Charlie"
-            self.remove_ship("USS_New_Jersey")  # "[VWV] BB-62 USS New Jersey 1968"
-            self.remove_ship("USS_Oklahoma_City")  # "[VWV] CLG-5 USS Oklahoma City"
+            self.remove_ship("USS New Jersey")  # "[VWV] BB-62 USS New Jersey 1968"
+            self.remove_ship("USS Oklahoma City")  # "[VWV] CLG-5 USS Oklahoma City"
             self.remove_ship(
-                "USS_Bon_Homme_Richard"
+                "USS Bon Homme Richard"
             )  # "[VWV] CVA-31 Bon Homme Richard"
             self.remove_ship("essex_scb125")  # "[VWV] CV Essex Class SCB-125"
             self.remove_ship(
@@ -720,7 +713,10 @@ class Faction:
             self.remove_ship(
                 "USS Enterprise 1969"
             )  # "[VWV] CVAN-65 USS Enterprise '69"
+            self.remove_ship("USS Fletcher")  # "[VWV] DD USS Fletcher FRAM II"
             self.remove_ship("USS Mullany")  # "[VWV] DD-528 USS Mullany"
+            self.remove_ship("USS Sumner")  # "[VWV] DD-692 USS Allen M. Sumner"
+            self.remove_ship("USS Laffey")  # "[VWV] DD-724 USS Laffey"
             self.remove_ship(
                 "USS Forrest Sherman"
             )  # "[VWV] DD-931 USS Forrest Sherman"
@@ -728,39 +724,51 @@ class Faction:
             self.remove_ship("USS Knox")  # "[VWV] DE-1052 USS Knox"
             self.remove_ship("USS Gray")  # "[VWV] DE-1054 USS Gray"
             self.remove_ship("USS Kirk")  # "[VWV] DE-1087 USS Kirk"
-            self.remove_ship("[VWV] IX514 (unarmed)")  # "[VWV] IX514 (unarmed)"
-            self.remove_ship("[VWV]IX514")  # "[VWV] IX514"
-            self.remove_aircraft("vwv_a1_skyraider")  # "A-1H Skyraider"
-            self.remove_aircraft("a_37_dragonfly")  # "A-37 Dragonfly"
-            self.remove_aircraft("vwv_ad4_skyraider")  # "AD-4 Skyraider"
-            self.remove_aircraft("vwv_ra-5")  # "RA-5C Vigilante"
-            self.remove_aircraft("vwv_crusader")  # "F-8E Crusader"
-            self.remove_aircraft("vwv_crusader_np")  # "F-8E(FN) Crusader"
-            self.remove_aircraft("vwv_mig17f")  # "MiG-17F Fresco-C"
-            self.remove_aircraft("vwv_mig21mf")  # "MiG-21MF Fishbed-J"
-            self.remove_aircraft("vwv_o-1")  # "O-1E Bird Dog"
-            self.remove_aircraft("vwv_ec-121")  # "EC-121 Warning Star"
-            self.remove_aircraft("vwv_l-1049")  # "L-1049G Constellation"
-            self.remove_aircraft("vwv_rf101b")  # "RF-101B Voodoo"
-            self.remove_aircraft("sh2f")  # "SH-2F Seasprite"
-            self.remove_aircraft("uh2a")  # "UH-2A Seasprite"
-            self.remove_aircraft("uh2b")  # "UH-2B Seasprite"
-            self.remove_aircraft("uh2c")  # "UH-2C Seasprite"
-            self.remove_aircraft("vwv_ch46d")  # "CH-46D Sea Knight"
-            self.remove_aircraft("vwv_ch46d_late")  # "CH-46D Sea Knight (Late)"
+            self.remove_ship("PBR_MKII")  # "[VWV] Patrol Boat, River MkII"
+            self.remove_ship("P4")  # "[VWV] P 4 Torpedo Boat"
+            self.remove_ship("AD-30 Solon Turman")  # "[VWV] AD-30 Solon Turman"
+            self.remove_ship("SAMPAN_CANOPY")  # "[VWV] Sampan, Canopy"
+            self.remove_ship("SAMPAN_COVERED")  # "[VWV] Sampan, Covered"
+            self.remove_ship("USNS Card")  # "[VWV] T-AKV-40 USNS Card"
+            self.remove_ship("USS Bradley 1969")  # "[VWV] DE-1041 USS Bradley 1969"
+            self.remove_ship("USS Brooke 1969")  # "[VWV] DEG-1 USS Brooke 1969"
+            self.remove_ship("USS Epperson")  # "[VWV] DD-719 USS Epperson"
+            self.remove_ship(
+                "USS Everett F Larson"
+            )  # "[VWV] DD-830 USS Everett F. Larson"
+            self.remove_ship(
+                "USS Maddox T"
+            )  # "[VWV] DD-731 USS Maddox Tonkin Incident"
+            self.remove_ship("USS Radford")  # "[VWV] DD-446 USS Radford"
+            self.remove_ship("USS Sacramento 1968")  # "[VWV] AOE-1 USS Sacramento"
+            self.remove_ship("USS Sample 1969")  # "[VWV] DE-1048 USS Sample 1969"
+            self.remove_ship("sampan_covered_ak47")  # "[VWV] Sampan, Covered, AK47"
+            self.remove_ship("sampan_open")  # "[VWV] Sampan"
+            self.remove_ship("sampan_open_box")  # "[VWV] Sampan, Open, Ammo Box"
+            self.remove_aircraft("vwv_a1_skyraider")
+            self.remove_aircraft("vwv_ad4_skyraider")
+            self.remove_aircraft("vwv_ra-5")
+            self.remove_aircraft("vwv_crusader")
+            self.remove_aircraft("vwv_mig17f")
+            self.remove_aircraft("vwv_mig21mf")
+            self.remove_aircraft("vwv_o-1")
+            self.remove_aircraft("vwv_ch46d")
+            self.remove_aircraft("vwv_ch46d_late")
+            self.remove_aircraft("vwv_crusader_np")
+            self.remove_aircraft("vwv_ec-121")
+            self.remove_aircraft("vwv_l-1049")
+            self.remove_aircraft("vwv_rf101b")
+            self.remove_aircraft("a_37_dragonfly")
+            self.remove_aircraft("uh2a")
+            self.remove_aircraft("uh2b")
+            self.remove_aircraft("uh2c")
+            self.remove_aircraft("sh2f")
+            self.remove_aircraft("vwv_b-57g")
+            self.remove_vehicle("VWV_DSHK_HMG")  # "[VWV] DShK HMG"
             self.remove_vehicle("vwv_vn_guardTower")
             self.remove_vehicle("vap_m35_gun_truck")
-            self.remove_vehicle("vap_vc_tunnel")
             self.remove_vehicle("vap_civ_zis_150")
             self.remove_vehicle("_vap_loudspeakersVietnam")
-            self.remove_vehicle("vwv_cgo_usConex")
-            self.remove_vehicle("vwv_cgo_usBlu82C130")
-            self.remove_vehicle("vwv_farp_marsdenmat")
-            self.remove_vehicle("vap_oh6_cargo")
-            self.remove_vehicle("vap_us_farp_1")
-            self.remove_vehicle("vap_us_farp_2")
-            self.remove_vehicle("vap_us_farp_3")
-            self.remove_vehicle("vap_us_farp_4")
         # Chinese Military Assets Pack
         if not mod_settings.chinesemilitaryassetspack:
             self.remove_vehicle("CH_PCL181_155")

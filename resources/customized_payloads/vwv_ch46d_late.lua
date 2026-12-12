@@ -8,16 +8,6 @@ local unitPayloads = {
 			["name"]="Air Assault",
 			["pylons"]=
 			{
-				[1]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=1
-				},
-				[2]=
-				{
-					["CLSID"]="{DFT-150gal}",
-					["num"]=4
-				}
 			},
 			["tasks"]=
 			{

@@ -48,6 +48,13 @@ def clsid_migrator(clsid: str) -> str:
         "{SUPERHORNET_PYLON_03_MB_FT_1X_FPU-8A_HV}": "{SUPERHORNET_PYLON_03_MB_FT_1X_FPU-12A_HV}",
         "{SUPERHORNET_PYLON_09_MB_FT_1X_FPU-8A_HV}": "{SUPERHORNET_PYLON_09_MB_FT_1X_FPU-12A_HV}",
         "{SUPERHORNET_PYLON_02_MB_JS_2X_BRU_AGM-154C}": "{SUPERHORNET_PYLON_02_MB_JS_2X_BRU55_AGM-154A}",
+        # Vietnam War Vessels 3.4.0 gave its F-8 and A-1 stores their own CLSIDs
+        "{Mk-82_IMER_4_L}": "{SB_F8_BRU_41A_M82_4 Lt}",
+        "{Mk-82_IMER_4_R}": "{SB_F8_BRU_41A_M82_4 Rt}",
+        "{Mk-82_Snakeye_IMER_4_L}": "{SB_F8_BRU_41A_M82SE_4 Lt}",
+        "{Mk-82_Snakeye_IMER_4_R}": "{SB_F8_BRU_41A_M82SE_4 Rt}",
+        "{AIM-9C}": "{F8_AIM-9C}",
+        "{Tiny_Tim}": "{vwv_tinytim}",
     }
     while clsid in migration_map:
         clsid = migration_map[clsid]

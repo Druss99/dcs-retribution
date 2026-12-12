@@ -1,0 +1,21 @@
+class: Plane
+id: vwv_b-57g
+name: B-57G Canberra
+description: "The Martin B-57G was a night interdiction version of the B-57 Canberra, fitted with forward-looking radar, low-light TV, FLIR and a laser designator. It flew from Ubon, Thailand, in 1970-1972, hunting trucks on the Ho Chi Minh Trail with laser-guided bombs."
+introduced: 1970
+manufacturer: Martin
+origin: USA
+price: 15
+gunfighter: false
+carrier_capable: false
+max_range: 700    # combat range [nmi]
+variants:
+  B-57G Canberra: {}
+altitudes:
+  cruise: 20000
+  combat: 10000
+tasks:
+  BAI: 600
+  CAS: 400
+  Strike: 500
+  OCA/Runway: 300

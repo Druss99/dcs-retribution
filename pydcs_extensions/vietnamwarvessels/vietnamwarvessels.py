@@ -3,121 +3,59 @@
 # https://github.com/tspindler-cms/tetet-vwv/releases
 
 
-from typing import Set, Dict, Any
+from typing import Any, Dict, List, Set
 
-from dcs import unittype, task
-from dcs.planes import PlaneType
+from dcs import task, unittype
 from dcs.helicopters import HelicopterType
-from dcs.weapons_data import Weapons
+from dcs.planes import PlaneType
 from dcs.unitpropertydescription import UnitPropertyDescription
+from dcs.weapon_settings_data import weapon_settings_registry
+from dcs.weapons_data import Weapons
 
-from game.modsupport import shipmod, planemod, helicoptermod, vehiclemod, cargomod
+from game.modsupport import (
+    helicoptermod,
+    planemod,
+    shipmod,
+    vehiclemod,
+)
 from pydcs_extensions.weapon_injector import inject_weapons
 
 
 class WeaponsVWV:
-    AN_M81___260lb_GP_Bomb_LD = {
-        "clsid": "{AN-M81}",
-        "name": "AN-M81 - 260lb GP Bomb LD",
-        "weight": 117.93392,  # [kg]
-    }
-    AN_M88___220lb_GP_Bomb_LD = {
-        "clsid": "{AN-M88}",
-        "name": "AN-M88 - 220lb GP Bomb LD",
-        "weight": 98.0665904,
-    }
-    Fuel_Tank_150_gallons = {
-        "clsid": "{DFT-150gal}",
-        "name": "Fuel Tank 150 gallons",
-        "weight": 515.888512,
-    }
-    Fuel_Tank_150_gallons__EMPTY_ = {
-        "clsid": "{DFT-150gal_EMPTY}",
-        "name": "Fuel Tank 150 gallons (EMPTY)",
-        "weight": 515.888512,
-    }
-    Fuel_Tank_300_gallons = {
-        "clsid": "{DFT-300gal}",
-        "name": "Fuel Tank 300 gallons",
-        "weight": 991.407336,
-    }
-    Fuel_Tank_300_gallons_ = {
-        "clsid": "{DFT-300gal_LR}",
-        "name": "Fuel Tank 300 gallons",
-        "weight": 998.664808,
-    }
-    Fuel_Tank_300_gallons__EMPTY_ = {
-        "clsid": "{DFT-300gal_EMPTY}",
-        "name": "Fuel Tank 300 gallons (EMPTY)",
-        "weight": 991.407336,
-    }
-    Fuel_Tank_300_gallons__EMPTY__ = {
-        "clsid": "{DFT-300gal_LR_EMPTY}",
-        "name": "Fuel Tank 300 gallons (EMPTY)",
-        "weight": 998.664808,
-    }
-    BRU_41A_with_4_x_Mk_82___500lb_GP_Bomb_HD_Left = {
-        "clsid": "{Mk-82_IMER_4_L}",
-        "name": "4 x Mk-82 - 500 lbs GP Bomb HD (IMER)",
-        "weight": 1035.1,  # BRU-41/A (IMER) = 282 lbs
-    }
-    BRU_41A_with_4_x_Mk_82_Snakeye___500lb_GP_Bomb_HD_Left = {
-        "clsid": "{Mk-82_Snakeye_IMER_4_L}",
-        "name": "4 x Mk-82 Snakeye - 500 lbs GP Bomb HD (IMER)",
-        "weight": 1035.1,  # BRU-41/A (IMER) = 282 lbs
-    }
-    BRU_41A_with_4_x_Mk_82___500lb_GP_Bomb_HD_Right = {
-        "clsid": "{Mk-82_IMER_4_R}",
-        "name": "4 x Mk-82 - 500 lbs GP Bomb HD (IMER)",
-        "weight": 1035.1,  # BRU-41/A (IMER) = 282 lbs
-    }
-    BRU_41A_with_4_x_Mk_82_Snakeye___500lb_GP_Bomb_HD_Right = {
-        "clsid": "{Mk-82_Snakeye_IMER_4_R}",
-        "name": "4 x Mk-82 Snakeye - 500 lbs GP Bomb HD (IMER)",
-        "weight": 1035.1,  # BRU-41/A (IMER) = 282 lbs
-    }
     AIM_9C_Sidewinder_SARH_AAM = {
-        "clsid": "{AIM-9C}",
+        "clsid": "{F8_AIM-9C}",
         "name": "AIM-9C Sidewinder SARH AAM",
-        "weight": 95,
+        "weight": 66,
     }
     AIM_9D_Sidewinder_IR_AAM = {
-        "clsid": "{AIM-9D}",
+        "clsid": "{F8_AIM-9D}",
         "name": "AIM-9D Sidewinder IR AAM",
-        "weight": 74,
+        "weight": 74.84,
     }
-    # In October 1965, to highlight the dropping of the six millionth pound of ordnance,
-    # Commander Clarence J. Stoddard of VA-25, flying an A-1H, dropped a special,
-    # one-time-only object in addition to his other munitions – a toilet. (Wikipedia)
-    toilet_bomb = {
-        "clsid": "{toilet_bomb}",
-        "name": "Toilet",
-        "weight": 10,
+    BRU_41A_with_4_x_Mk_82_Snakeye___500lb_GP_Bomb_HD_Left = {
+        "clsid": "{SB_F8_BRU_41A_M82SE_4 Lt}",
+        "name": "BRU-41A with 4 x Mk-82 Snakeye - 500lb GP Bomb HD Left",
+        "weight": 2100,
     }
-    Tiny_Tim = {
-        "clsid": "{Tiny_Tim}",
-        "name": "Tiny Tim air-to-ground Rocket",
-        "weight": 569,
+    BRU_41A_with_4_x_Mk_82_Snakeye___500lb_GP_Bomb_HD_Right = {
+        "clsid": "{SB_F8_BRU_41A_M82SE_4 Rt}",
+        "name": "BRU-41A with 4 x Mk-82 Snakeye - 500lb GP Bomb HD Right",
+        "weight": 2100,
     }
-    ab_212_cable = {
-        "clsid": "{ab_212_cable}",
-        "name": "AB 212 Cable",
-        "weight": 5,
+    BRU_41A_with_4_x_Mk_82___500lb_GP_Bomb_HD_Left = {
+        "clsid": "{SB_F8_BRU_41A_M82_4 Lt}",
+        "name": "BRU-41A with 4 x Mk-82 - 500lb GP Bomb HD Left",
+        "weight": 2100,
     }
-    rescue_crew_sling = {
-        "clsid": "{rescue_crew_sling}",
-        "name": "Rescue Crew Sling",
-        "weight": 5,
+    BRU_41A_with_4_x_Mk_82___500lb_GP_Bomb_HD_Right = {
+        "clsid": "{SB_F8_BRU_41A_M82_4 Rt}",
+        "name": "BRU-41A with 4 x Mk-82 - 500lb GP Bomb HD Right",
+        "weight": 2100,
     }
-    uscg_stretcher = {
-        "clsid": "{uscg_stretcher}",
-        "name": "US Coast Guard Rescue Stretcher",
-        "weight": 10,
-    }
-    dragonfly_fuel_tanks = {
-        "clsid": "dragonfly_fuel_tanks",
-        "name": "A-37 Fuel Tank",
-        "weight": 466,
+    M36___100lb_Incendiary_Bomb_LD = {
+        "clsid": "{m36}",
+        "name": "M36 - 100lb Incendiary Bomb LD",
+        "weight": 31.7514659,
     }
     SH2F_Fuel_Tank_120_gallons_L = {
         "clsid": "{SH2F_FUEL_TANK_120L}",
@@ -134,12 +72,46 @@ class WeaponsVWV:
         "name": "SH2F_MAD",
         "weight": 0,
     }
+    _2_x_M36___100lb_Incendiary_Bomb_LD = {
+        "clsid": "{m36_rack}",
+        "name": "2 x M36 - 100lb Incendiary Bomb LD",
+        "weight": 83.5029318,
+    }
+    _6_x_GBU_12___500lb_Laser_Guided_Bomb = {
+        "clsid": "{b57g_bay_gbu12}",
+        "name": "6 x GBU-12 - 500lb Laser Guided Bomb",
+        "weight": 1662,
+        "settings": weapon_settings_registry["c0be62e6"],
+    }
+    _6_x_M36___100lb_Incendiary_Bomb_LD = {
+        "clsid": "{b57g_bay_m36}",
+        "name": "6 x M36 - 100lb Incendiary Bomb LD",
+        "weight": 190.5087954,
+    }
+    _6_x_Mk_82___500lb_GP_Bomb_LD = {
+        "clsid": "{b57g_bay_mk82}",
+        "name": "6 x Mk-82 - 500lb GP Bomb LD",
+        "weight": 1368,
+        "settings": weapon_settings_registry["2abf3266"],
+    }
+    _VWV_Tiny_Tim = {
+        "clsid": "{vwv_tinytim}",
+        "name": "[VWV]Tiny Tim",
+        "weight": 50,
+    }
+    dragonfly_fuel_tanks = {
+        "clsid": "dragonfly_fuel_tanks",
+        "name": "A-37 Fuel Tank",
+        "weight": 466,
+    }
+    toilet_bomb = {
+        "clsid": "{toilet_bomb}",
+        "name": "toilet_bomb",
+        "weight": 30,
+    }
 
 
 inject_weapons(WeaponsVWV)
-
-
-## AIRPLANES
 
 
 @planemod
@@ -161,9 +133,10 @@ class vwv_a1_skyraider(PlaneType):
     class Pylon1:
         AN_M30A1___100lb_GP_Bomb_LD = (1, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (1, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (1, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (1, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (1, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (1, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (1, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             1,
@@ -183,13 +156,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (1, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (1, WeaponsVWV.toilet_bomb)
 
     class Pylon2:
         AN_M30A1___100lb_GP_Bomb_LD = (2, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (2, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (2, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (2, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (2, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (2, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (2, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             2,
@@ -209,13 +184,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (2, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (2, WeaponsVWV.toilet_bomb)
 
     class Pylon3:
         AN_M30A1___100lb_GP_Bomb_LD = (3, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (3, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (3, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (3, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (3, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (3, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (3, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             3,
@@ -235,13 +212,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (3, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (3, WeaponsVWV.toilet_bomb)
 
     class Pylon4:
         AN_M30A1___100lb_GP_Bomb_LD = (4, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (4, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (4, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (4, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (4, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (4, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (4, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             4,
@@ -261,13 +240,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (4, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (4, WeaponsVWV.toilet_bomb)
 
     class Pylon5:
         AN_M30A1___100lb_GP_Bomb_LD = (5, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (5, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (5, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (5, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (5, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (5, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (5, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             5,
@@ -287,13 +268,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (5, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (5, WeaponsVWV.toilet_bomb)
 
     class Pylon6:
         AN_M30A1___100lb_GP_Bomb_LD = (6, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (6, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (6, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (6, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (6, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (6, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (6, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             6,
@@ -313,15 +296,21 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (6, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (6, WeaponsVWV.toilet_bomb)
 
     class Pylon7:
         AN_M30A1___100lb_GP_Bomb_LD = (7, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (7, Weapons.AN_M57___250lb_GP_Bomb_LD)
         AN_M64___500lb_GP_Bomb_LD = (7, Weapons.AN_M64___500lb_GP_Bomb_LD)
         AN_M65___1000lb_GP_Bomb_LD = (7, Weapons.AN_M65___1000lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (7, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (7, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         M117___750lb_GP_Bomb_LD = (7, Weapons.M117___750lb_GP_Bomb_LD)
+        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
+            7,
+            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
+        )
+        Mk_81___250lb_GP_Bomb_LD = (7, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (7, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_83___1000lb_GP_Bomb_LD = (7, Weapons.Mk_83___1000lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (7, Weapons.Mk_84___2000lb_GP_Bomb_LD)
@@ -329,9 +318,9 @@ class vwv_a1_skyraider(PlaneType):
             7,
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
-        AERO_1D_300_Gallons_Fuel_Tank_ = (7, Weapons.AERO_1D_300_Gallons_Fuel_Tank_)
-        Fuel_Tank_150_gallons = (7, WeaponsVWV.Fuel_Tank_150_gallons)
-        Fuel_Tank_150_gallons__EMPTY_ = (7, WeaponsVWV.Fuel_Tank_150_gallons__EMPTY_)
+        AERO_1D_300_Gallons_Fuel_Tank__ = (7, Weapons.AERO_1D_300_Gallons_Fuel_Tank__)
+        # ERRR {DFT-150gal}
+        # ERRR {DFT-150gal_EMPTY}
         _3_x_4_5_inch_M8_UnGd_Rocket = (7, Weapons._3_x_4_5_inch_M8_UnGd_Rocket)
         LAU_61___19_x_UnGd_Rkts__70_mm_Hydra_70_M156_SM = (
             7,
@@ -345,23 +334,26 @@ class vwv_a1_skyraider(PlaneType):
             7,
             Weapons.LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE,
         )
-        Tiny_Tim = (7, WeaponsVWV.Tiny_Tim)
+        _VWV_Tiny_Tim = (7, WeaponsVWV._VWV_Tiny_Tim)
         LTF_5b_Aerial_Torpedo = (7, Weapons.LTF_5b_Aerial_Torpedo)
         DIS_mk46torp = (7, Weapons.DIS_mk46torp)
         toilet_bomb = (7, WeaponsVWV.toilet_bomb)
-        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
-            7,
-            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
-        )
+
+    # ERRR {mk77mod1}
+    # ERRR {mk77mod0}
 
     class Pylon8:
         AN_M30A1___100lb_GP_Bomb_LD = (8, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (8, Weapons.AN_M57___250lb_GP_Bomb_LD)
         AN_M64___500lb_GP_Bomb_LD = (8, Weapons.AN_M64___500lb_GP_Bomb_LD)
         AN_M65___1000lb_GP_Bomb_LD = (8, Weapons.AN_M65___1000lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (8, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (8, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         M117___750lb_GP_Bomb_LD = (8, Weapons.M117___750lb_GP_Bomb_LD)
+        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
+            8,
+            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
+        )
         Mk_82___500lb_GP_Bomb_LD = (8, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_83___1000lb_GP_Bomb_LD = (8, Weapons.Mk_83___1000lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (8, Weapons.Mk_84___2000lb_GP_Bomb_LD)
@@ -369,18 +361,26 @@ class vwv_a1_skyraider(PlaneType):
             8,
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
-        AERO_1D_300_Gallons_Fuel_Tank_ = (8, Weapons.AERO_1D_300_Gallons_Fuel_Tank_)
+        AERO_1D_300_Gallons_Fuel_Tank__ = (8, Weapons.AERO_1D_300_Gallons_Fuel_Tank__)
         LTF_5b_Aerial_Torpedo = (8, Weapons.LTF_5b_Aerial_Torpedo)
         DIS_mk46torp = (8, Weapons.DIS_mk46torp)
+
+    # ERRR {mk77mod1}
+    # ERRR {mk77mod0}
 
     class Pylon9:
         AN_M30A1___100lb_GP_Bomb_LD = (9, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (9, Weapons.AN_M57___250lb_GP_Bomb_LD)
         AN_M64___500lb_GP_Bomb_LD = (9, Weapons.AN_M64___500lb_GP_Bomb_LD)
         AN_M65___1000lb_GP_Bomb_LD = (9, Weapons.AN_M65___1000lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (9, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (9, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
+        Mk_81___250lb_GP_Bomb_LD = (9, Weapons.Mk_81___250lb_GP_Bomb_LD)
         M117___750lb_GP_Bomb_LD = (9, Weapons.M117___750lb_GP_Bomb_LD)
+        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
+            9,
+            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
+        )
         Mk_82___500lb_GP_Bomb_LD = (9, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_83___1000lb_GP_Bomb_LD = (9, Weapons.Mk_83___1000lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (9, Weapons.Mk_84___2000lb_GP_Bomb_LD)
@@ -388,9 +388,9 @@ class vwv_a1_skyraider(PlaneType):
             9,
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
-        AERO_1D_300_Gallons_Fuel_Tank_ = (9, Weapons.AERO_1D_300_Gallons_Fuel_Tank_)
-        Fuel_Tank_150_gallons = (9, WeaponsVWV.Fuel_Tank_150_gallons)
-        Fuel_Tank_150_gallons__EMPTY_ = (9, WeaponsVWV.Fuel_Tank_150_gallons__EMPTY_)
+        AERO_1D_300_Gallons_Fuel_Tank__ = (9, Weapons.AERO_1D_300_Gallons_Fuel_Tank__)
+        # ERRR {DFT-150gal}
+        # ERRR {DFT-150gal_EMPTY}
         _3_x_4_5_inch_M8_UnGd_Rocket = (9, Weapons._3_x_4_5_inch_M8_UnGd_Rocket)
         LAU_61___19_x_UnGd_Rkts__70_mm_Hydra_70_M156_SM = (
             9,
@@ -404,21 +404,21 @@ class vwv_a1_skyraider(PlaneType):
             9,
             Weapons.LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE,
         )
-        Tiny_Tim = (9, WeaponsVWV.Tiny_Tim)
+        _VWV_Tiny_Tim = (9, WeaponsVWV._VWV_Tiny_Tim)
         LTF_5b_Aerial_Torpedo = (9, Weapons.LTF_5b_Aerial_Torpedo)
         DIS_mk46torp = (9, Weapons.DIS_mk46torp)
         toilet_bomb = (9, WeaponsVWV.toilet_bomb)
-        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
-            9,
-            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
-        )
+
+    # ERRR {mk77mod1}
+    # ERRR {mk77mod0}
 
     class Pylon10:
         AN_M30A1___100lb_GP_Bomb_LD = (10, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (10, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (10, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (10, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (10, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (10, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (10, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             10,
@@ -438,13 +438,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (10, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (10, WeaponsVWV.toilet_bomb)
 
     class Pylon11:
         AN_M30A1___100lb_GP_Bomb_LD = (11, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (11, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (11, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (11, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (11, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (11, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (11, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             11,
@@ -464,13 +466,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (11, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (11, WeaponsVWV.toilet_bomb)
 
     class Pylon12:
         AN_M30A1___100lb_GP_Bomb_LD = (12, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (12, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (12, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (12, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (12, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (12, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (12, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             12,
@@ -490,13 +494,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (12, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (12, WeaponsVWV.toilet_bomb)
 
     class Pylon13:
         AN_M30A1___100lb_GP_Bomb_LD = (13, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (13, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (13, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (13, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (13, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (13, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (13, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             13,
@@ -516,13 +522,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (13, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (13, WeaponsVWV.toilet_bomb)
 
     class Pylon14:
         AN_M30A1___100lb_GP_Bomb_LD = (14, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (14, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (14, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (14, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (14, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (14, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (14, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             14,
@@ -542,13 +550,15 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (14, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (14, WeaponsVWV.toilet_bomb)
 
     class Pylon15:
         AN_M30A1___100lb_GP_Bomb_LD = (15, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (15, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (15, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (15, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (15, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (15, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (15, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             15,
@@ -568,6 +578,7 @@ class vwv_a1_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (15, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (15, WeaponsVWV.toilet_bomb)
 
     pylons: Set[int] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
 
@@ -600,9 +611,10 @@ class vwv_ad4_skyraider(PlaneType):
     class Pylon1:
         AN_M30A1___100lb_GP_Bomb_LD = (1, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (1, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (1, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (1, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (1, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (1, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (1, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             1,
@@ -622,13 +634,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (1, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (1, WeaponsVWV.toilet_bomb)
 
     class Pylon2:
         AN_M30A1___100lb_GP_Bomb_LD = (2, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (2, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (2, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (2, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (2, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (2, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (2, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             2,
@@ -648,13 +662,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (2, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (2, WeaponsVWV.toilet_bomb)
 
     class Pylon3:
         AN_M30A1___100lb_GP_Bomb_LD = (3, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (3, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (3, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (3, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (3, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (3, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (3, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             3,
@@ -674,13 +690,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (3, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (3, WeaponsVWV.toilet_bomb)
 
     class Pylon4:
         AN_M30A1___100lb_GP_Bomb_LD = (4, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (4, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (4, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (4, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (4, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (4, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (4, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             4,
@@ -700,13 +718,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (4, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (4, WeaponsVWV.toilet_bomb)
 
     class Pylon5:
         AN_M30A1___100lb_GP_Bomb_LD = (5, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (5, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (5, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (5, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (5, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (5, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (5, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             5,
@@ -726,13 +746,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (5, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (5, WeaponsVWV.toilet_bomb)
 
     class Pylon6:
         AN_M30A1___100lb_GP_Bomb_LD = (6, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (6, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (6, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (6, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (6, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (6, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (6, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             6,
@@ -752,15 +774,21 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (6, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (6, WeaponsVWV.toilet_bomb)
 
     class Pylon7:
         AN_M30A1___100lb_GP_Bomb_LD = (7, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (7, Weapons.AN_M57___250lb_GP_Bomb_LD)
         AN_M64___500lb_GP_Bomb_LD = (7, Weapons.AN_M64___500lb_GP_Bomb_LD)
         AN_M65___1000lb_GP_Bomb_LD = (7, Weapons.AN_M65___1000lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (7, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (7, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         M117___750lb_GP_Bomb_LD = (7, Weapons.M117___750lb_GP_Bomb_LD)
+        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
+            7,
+            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
+        )
+        Mk_81___250lb_GP_Bomb_LD = (7, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (7, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_83___1000lb_GP_Bomb_LD = (7, Weapons.Mk_83___1000lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (7, Weapons.Mk_84___2000lb_GP_Bomb_LD)
@@ -768,9 +796,9 @@ class vwv_ad4_skyraider(PlaneType):
             7,
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
-        AERO_1D_300_Gallons_Fuel_Tank_ = (7, Weapons.AERO_1D_300_Gallons_Fuel_Tank_)
-        Fuel_Tank_150_gallons = (7, WeaponsVWV.Fuel_Tank_150_gallons)
-        Fuel_Tank_150_gallons__EMPTY_ = (7, WeaponsVWV.Fuel_Tank_150_gallons__EMPTY_)
+        AERO_1D_300_Gallons_Fuel_Tank__ = (7, Weapons.AERO_1D_300_Gallons_Fuel_Tank__)
+        # ERRR {DFT-150gal}
+        # ERRR {DFT-150gal_EMPTY}
         _3_x_4_5_inch_M8_UnGd_Rocket = (7, Weapons._3_x_4_5_inch_M8_UnGd_Rocket)
         LAU_61___19_x_UnGd_Rkts__70_mm_Hydra_70_M156_SM = (
             7,
@@ -784,23 +812,26 @@ class vwv_ad4_skyraider(PlaneType):
             7,
             Weapons.LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE,
         )
-        Tiny_Tim = (7, WeaponsVWV.Tiny_Tim)
+        _VWV_Tiny_Tim = (7, WeaponsVWV._VWV_Tiny_Tim)
         LTF_5b_Aerial_Torpedo = (7, Weapons.LTF_5b_Aerial_Torpedo)
         DIS_mk46torp = (7, Weapons.DIS_mk46torp)
         toilet_bomb = (7, WeaponsVWV.toilet_bomb)
-        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
-            7,
-            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
-        )
+
+    # ERRR {mk77mod1}
+    # ERRR {mk77mod0}
 
     class Pylon8:
         AN_M30A1___100lb_GP_Bomb_LD = (8, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (8, Weapons.AN_M57___250lb_GP_Bomb_LD)
         AN_M64___500lb_GP_Bomb_LD = (8, Weapons.AN_M64___500lb_GP_Bomb_LD)
         AN_M65___1000lb_GP_Bomb_LD = (8, Weapons.AN_M65___1000lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (8, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (8, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         M117___750lb_GP_Bomb_LD = (8, Weapons.M117___750lb_GP_Bomb_LD)
+        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
+            8,
+            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
+        )
         Mk_82___500lb_GP_Bomb_LD = (8, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_83___1000lb_GP_Bomb_LD = (8, Weapons.Mk_83___1000lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (8, Weapons.Mk_84___2000lb_GP_Bomb_LD)
@@ -808,18 +839,26 @@ class vwv_ad4_skyraider(PlaneType):
             8,
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
-        AERO_1D_300_Gallons_Fuel_Tank_ = (8, Weapons.AERO_1D_300_Gallons_Fuel_Tank_)
+        AERO_1D_300_Gallons_Fuel_Tank__ = (8, Weapons.AERO_1D_300_Gallons_Fuel_Tank__)
         LTF_5b_Aerial_Torpedo = (8, Weapons.LTF_5b_Aerial_Torpedo)
         DIS_mk46torp = (8, Weapons.DIS_mk46torp)
+
+    # ERRR {mk77mod1}
+    # ERRR {mk77mod0}
 
     class Pylon9:
         AN_M30A1___100lb_GP_Bomb_LD = (9, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (9, Weapons.AN_M57___250lb_GP_Bomb_LD)
         AN_M64___500lb_GP_Bomb_LD = (9, Weapons.AN_M64___500lb_GP_Bomb_LD)
         AN_M65___1000lb_GP_Bomb_LD = (9, Weapons.AN_M65___1000lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (9, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (9, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
+        Mk_81___250lb_GP_Bomb_LD = (9, Weapons.Mk_81___250lb_GP_Bomb_LD)
         M117___750lb_GP_Bomb_LD = (9, Weapons.M117___750lb_GP_Bomb_LD)
+        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
+            9,
+            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
+        )
         Mk_82___500lb_GP_Bomb_LD = (9, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_83___1000lb_GP_Bomb_LD = (9, Weapons.Mk_83___1000lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (9, Weapons.Mk_84___2000lb_GP_Bomb_LD)
@@ -827,9 +866,9 @@ class vwv_ad4_skyraider(PlaneType):
             9,
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
-        AERO_1D_300_Gallons_Fuel_Tank_ = (9, Weapons.AERO_1D_300_Gallons_Fuel_Tank_)
-        Fuel_Tank_150_gallons = (9, WeaponsVWV.Fuel_Tank_150_gallons)
-        Fuel_Tank_150_gallons__EMPTY_ = (9, WeaponsVWV.Fuel_Tank_150_gallons__EMPTY_)
+        AERO_1D_300_Gallons_Fuel_Tank__ = (9, Weapons.AERO_1D_300_Gallons_Fuel_Tank__)
+        # ERRR {DFT-150gal}
+        # ERRR {DFT-150gal_EMPTY}
         _3_x_4_5_inch_M8_UnGd_Rocket = (9, Weapons._3_x_4_5_inch_M8_UnGd_Rocket)
         LAU_61___19_x_UnGd_Rkts__70_mm_Hydra_70_M156_SM = (
             9,
@@ -843,21 +882,21 @@ class vwv_ad4_skyraider(PlaneType):
             9,
             Weapons.LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE,
         )
-        Tiny_Tim = (9, WeaponsVWV.Tiny_Tim)
+        _VWV_Tiny_Tim = (9, WeaponsVWV._VWV_Tiny_Tim)
         LTF_5b_Aerial_Torpedo = (9, Weapons.LTF_5b_Aerial_Torpedo)
         DIS_mk46torp = (9, Weapons.DIS_mk46torp)
         toilet_bomb = (9, WeaponsVWV.toilet_bomb)
-        Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
-            9,
-            Weapons.Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets,
-        )
+
+    # ERRR {mk77mod1}
+    # ERRR {mk77mod0}
 
     class Pylon10:
         AN_M30A1___100lb_GP_Bomb_LD = (10, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (10, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (10, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (10, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (10, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (10, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (10, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             10,
@@ -877,13 +916,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (10, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (10, WeaponsVWV.toilet_bomb)
 
     class Pylon11:
         AN_M30A1___100lb_GP_Bomb_LD = (11, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (11, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (11, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (11, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (11, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (11, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (11, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             11,
@@ -903,13 +944,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (11, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (11, WeaponsVWV.toilet_bomb)
 
     class Pylon12:
         AN_M30A1___100lb_GP_Bomb_LD = (12, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (12, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (12, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (12, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (12, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (12, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (12, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             12,
@@ -929,13 +972,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (12, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (12, WeaponsVWV.toilet_bomb)
 
     class Pylon13:
         AN_M30A1___100lb_GP_Bomb_LD = (13, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (13, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (13, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (13, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (13, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (13, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (13, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             13,
@@ -955,13 +1000,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (13, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (13, WeaponsVWV.toilet_bomb)
 
     class Pylon14:
         AN_M30A1___100lb_GP_Bomb_LD = (14, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (14, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (14, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (14, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (14, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (14, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (14, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             14,
@@ -981,13 +1028,15 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (14, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (14, WeaponsVWV.toilet_bomb)
 
     class Pylon15:
         AN_M30A1___100lb_GP_Bomb_LD = (15, Weapons.AN_M30A1___100lb_GP_Bomb_LD)
         AN_M57___250lb_GP_Bomb_LD = (15, Weapons.AN_M57___250lb_GP_Bomb_LD)
-        AN_M81___260lb_GP_Bomb_LD = (15, WeaponsVWV.AN_M81___260lb_GP_Bomb_LD)
-        AN_M88___220lb_GP_Bomb_LD = (15, WeaponsVWV.AN_M88___220lb_GP_Bomb_LD)
+        # ERRR {AN-M81}
+        # ERRR {AN-M88}
         AN_M64___500lb_GP_Bomb_LD = (15, Weapons.AN_M64___500lb_GP_Bomb_LD)
+        Mk_81___250lb_GP_Bomb_LD = (15, Weapons.Mk_81___250lb_GP_Bomb_LD)
         Mk_82___500lb_GP_Bomb_LD = (15, Weapons.Mk_82___500lb_GP_Bomb_LD)
         Mk_20_Rockeye___490lbs_CBU__247_x_HEAT_Bomblets = (
             15,
@@ -1007,6 +1056,7 @@ class vwv_ad4_skyraider(PlaneType):
             Weapons.SUU_25___8_x_Illumination_Flare__LUU_2B,
         )
         HVAR__UnGd_Rkt = (15, Weapons.HVAR__UnGd_Rkt)
+        toilet_bomb = (15, WeaponsVWV.toilet_bomb)
 
     pylons: Set[int] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
 
@@ -1033,9 +1083,7 @@ class vwv_ra_5(PlaneType):
 
     pylons: Set[int] = set()
 
-    category = "Reconnaissance"
-
-    tasks = [task.Reconnaissance, task.AFAC, task.CAS]
+    tasks = [task.Reconnaissance]
     task_default = task.Reconnaissance
 
 
@@ -1089,17 +1137,22 @@ class vwv_crusader(PlaneType):
         )
         M117___750lb_GP_Bomb_LD = (1, Weapons.M117___750lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (1, Weapons.Mk_84___2000lb_GP_Bomb_LD)
-        Fuel_Tank_300_gallons_ = (1, WeaponsVWV.Fuel_Tank_300_gallons_)
-        Fuel_Tank_300_gallons__EMPTY__ = (1, WeaponsVWV.Fuel_Tank_300_gallons__EMPTY__)
-        Fuel_Tank_150_gallons = (1, WeaponsVWV.Fuel_Tank_150_gallons)
-        Fuel_Tank_150_gallons__EMPTY_ = (1, WeaponsVWV.Fuel_Tank_150_gallons__EMPTY_)
 
+    # ERRR {DFT-300gal_LR}
+    # ERRR {DFT-300gal_LR_EMPTY}
+    # ERRR {DFT-150gal}
+    # ERRR {DFT-150gal_EMPTY}
     # ERRR <CLEAN>
 
     class Pylon2:
         AIM_9B_Sidewinder_IR_AAM = (2, Weapons.AIM_9B_Sidewinder_IR_AAM)
+        AIM_9C_Sidewinder_SARH_AAM = (2, WeaponsVWV.AIM_9C_Sidewinder_SARH_AAM)
+        AIM_9D_Sidewinder_IR_AAM = (2, WeaponsVWV.AIM_9D_Sidewinder_IR_AAM)
         AIM_9J_Sidewinder_IR_AAM = (2, Weapons.AIM_9J_Sidewinder_IR_AAM)
-        R550_Magic_1_IR_AAM = (2, Weapons.R550_Magic_1_IR_AAM)
+        LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE = (
+            2,
+            Weapons.LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE,
+        )
 
     class Pylon3:
         AIM_9B_Sidewinder_IR_AAM = (3, Weapons.AIM_9B_Sidewinder_IR_AAM)
@@ -1150,7 +1203,7 @@ class vwv_crusader(PlaneType):
             6,
             Weapons.LAU_10___4_x_UnGd_Rkts__127_mm_Zuni_Mk__24_Mod__1_HE,
         )
-        _2_Mk_82_Snakeye_____ = (6, Weapons._2_Mk_82_____)
+        _2_Mk_82_Snakeye_____ = (6, Weapons._2_Mk_82_Snakeye_____)
         _2_Mk_82_____ = (6, Weapons._2_Mk_82_____)
         BRU_41A_with_4_x_Mk_82___500lb_GP_Bomb_HD_Right = (
             6,
@@ -1162,11 +1215,11 @@ class vwv_crusader(PlaneType):
         )
         M117___750lb_GP_Bomb_LD = (6, Weapons.M117___750lb_GP_Bomb_LD)
         Mk_84___2000lb_GP_Bomb_LD = (6, Weapons.Mk_84___2000lb_GP_Bomb_LD)
-        Fuel_Tank_300_gallons_ = (6, WeaponsVWV.Fuel_Tank_300_gallons_)
-        Fuel_Tank_300_gallons__EMPTY__ = (6, WeaponsVWV.Fuel_Tank_300_gallons__EMPTY__)
-        Fuel_Tank_150_gallons = (6, WeaponsVWV.Fuel_Tank_150_gallons)
-        Fuel_Tank_150_gallons__EMPTY_ = (6, WeaponsVWV.Fuel_Tank_150_gallons__EMPTY_)
 
+    # ERRR {DFT-300gal_LR}
+    # ERRR {DFT-300gal_LR_EMPTY}
+    # ERRR {DFT-150gal}
+    # ERRR {DFT-150gal_EMPTY}
     # ERRR <CLEAN>
 
     pylons: Set[int] = {1, 2, 3, 4, 5, 6}
@@ -1187,7 +1240,6 @@ class vwv_crusader(PlaneType):
 @planemod
 class vwv_mig17f(PlaneType):
     id = "vwv_mig17f"
-    # flyable = True    # not available in current mod version
     height = 3.8
     width = 9.628
     length = 11.264
@@ -1205,11 +1257,13 @@ class vwv_mig17f(PlaneType):
         B_8V20A_OM = (1, Weapons.B_8V20A_OM)
         B_8M1___20_S_8OFP2 = (1, Weapons.B_8M1___20_S_8OFP2)
         # ERRR B-8V20A - 20 S-8OFP2
+        UB_16UM___16_S_5M = (1, Weapons.UB_16UM___16_S_5M)
         FAB_100M = (1, Weapons.FAB_100M)
         UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
             1,
             Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
         )
+        PTB400_MIG15 = (1, Weapons.PTB400_MIG15)
 
     class Pylon2:
         FAB_50 = (2, Weapons.FAB_50)
@@ -1218,19 +1272,15 @@ class vwv_mig17f(PlaneType):
         B_8V20A_OM = (2, Weapons.B_8V20A_OM)
         B_8M1___20_S_8OFP2 = (2, Weapons.B_8M1___20_S_8OFP2)
         # ERRR B-8V20A - 20 S-8OFP2
+        UB_16UM___16_S_5M = (2, Weapons.UB_16UM___16_S_5M)
         FAB_100M = (2, Weapons.FAB_100M)
         UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
             2,
             Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
         )
+        PTB400_MIG15 = (2, Weapons.PTB400_MIG15)
 
-    class Pylon3:
-        PTB400_MIG15 = (3, Weapons.PTB400_MIG15)
-
-    class Pylon4:
-        PTB400_MIG15 = (4, Weapons.PTB400_MIG15)
-
-    pylons: Set[int] = {1, 2, 3, 4}
+    pylons: Set[int] = {1, 2}
 
     tasks = [
         task.CAP,
@@ -1261,44 +1311,27 @@ class vwv_mig21mf(PlaneType):
     livery_name = "VWV_MIG21MF"  # from type
 
     class Pylon1:
-        FAB_50 = (1, Weapons.FAB_50)
+        OFAB_100_120___100_kg_GP_Bomb_LD = (1, Weapons.OFAB_100_120___100_kg_GP_Bomb_LD)
         OFAB_250_270___250_kg_GP_Bomb_LD = (1, Weapons.OFAB_250_270___250_kg_GP_Bomb_LD)
-        B_8V20A_CM = (1, Weapons.B_8V20A_CM)
-        B_8V20A_OM = (1, Weapons.B_8V20A_OM)
-        B_8M1___20_S_8OFP2 = (1, Weapons.B_8M1___20_S_8OFP2)
-        # ERRR B-8V20A - 20 S-8OFP2
-        FAB_100M = (1, Weapons.FAB_100M)
-        UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
-            1,
-            Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
-        )
-        Fuel_Tank_490_L_Central__21_ = (1, Weapons.Fuel_Tank_490_L_Central__21_)
         APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM = (
             1,
             Weapons.APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM,
-        )
-        APU_13U_2_with_R_3R__AA_2_Atoll_C____Semi_Active_AAM = (
-            1,
-            Weapons.APU_13U_2_with_R_3R__AA_2_Atoll_C____Semi_Active_AAM,
         )
         APU_13U_2_with_R_3S__AA_2_Atoll_B____IR_AAM = (
             1,
             Weapons.APU_13U_2_with_R_3S__AA_2_Atoll_B____IR_AAM,
         )
-        RS2US___AAM__beam_rider = (1, Weapons.RS2US___AAM__beam_rider)
+        UB_16UM___16_S_5M = (1, Weapons.UB_16UM___16_S_5M)
+        APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM = (
+            1,
+            Weapons.APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM,
+        )
 
     class Pylon2:
-        FAB_50 = (2, Weapons.FAB_50)
+        OFAB_100_120___100_kg_GP_Bomb_LD = (2, Weapons.OFAB_100_120___100_kg_GP_Bomb_LD)
+        FAB_100_x_4 = (2, Weapons.FAB_100_x_4)
         OFAB_250_270___250_kg_GP_Bomb_LD = (2, Weapons.OFAB_250_270___250_kg_GP_Bomb_LD)
-        B_8V20A_CM = (2, Weapons.B_8V20A_CM)
-        B_8V20A_OM = (2, Weapons.B_8V20A_OM)
-        B_8M1___20_S_8OFP2 = (2, Weapons.B_8M1___20_S_8OFP2)
-        # ERRR B-8V20A - 20 S-8OFP2
-        FAB_100M = (2, Weapons.FAB_100M)
-        UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
-            2,
-            Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
-        )
+        FAB_500M_62___500_kg_GP_Bomb_LD = (2, Weapons.FAB_500M_62___500_kg_GP_Bomb_LD)
         APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM = (
             2,
             Weapons.APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM,
@@ -1311,30 +1344,41 @@ class vwv_mig21mf(PlaneType):
             2,
             Weapons.APU_13U_2_with_R_3S__AA_2_Atoll_B____IR_AAM,
         )
-        RS2US___AAM__beam_rider = (2, Weapons.RS2US___AAM__beam_rider)
+        UB_16UM___16_S_5M = (2, Weapons.UB_16UM___16_S_5M)
+        UB_32M___32_S_5M = (2, Weapons.UB_32M___32_S_5M)
+        S_24A__21____180_kg__cumulative_unguided_rocket = (
+            2,
+            Weapons.S_24A__21____180_kg__cumulative_unguided_rocket,
+        )
+        S_24B__21____180_kg__fragmented_unguided_rocket = (
+            2,
+            Weapons.S_24B__21____180_kg__fragmented_unguided_rocket,
+        )
+        APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM = (
+            2,
+            Weapons.APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM,
+        )
+        APU_60_2M_with_2_x_R_60__AA_8_Aphid____IR_AAM = (
+            2,
+            Weapons.APU_60_2M_with_2_x_R_60__AA_8_Aphid____IR_AAM,
+        )
 
     class Pylon3:
+        OFAB_100_120___100_kg_GP_Bomb_LD = (3, Weapons.OFAB_100_120___100_kg_GP_Bomb_LD)
         OFAB_250_270___250_kg_GP_Bomb_LD = (3, Weapons.OFAB_250_270___250_kg_GP_Bomb_LD)
-        UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
-            3,
-            Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
-        )
-        Fuel_Tank_490_L__21_ = (3, Weapons.Fuel_Tank_490_L__21_)
+        FAB_500M_62___500_kg_GP_Bomb_LD = (3, Weapons.FAB_500M_62___500_kg_GP_Bomb_LD)
         Fuel_Tank_490_L_Central__21_ = (3, Weapons.Fuel_Tank_490_L_Central__21_)
         Fuel_Tank_800_L__21_ = (3, Weapons.Fuel_Tank_800_L__21_)
+        RN_28___260_kg__nuclear_bomb__free_fall = (
+            3,
+            Weapons.RN_28___260_kg__nuclear_bomb__free_fall,
+        )
 
     class Pylon4:
-        FAB_50 = (4, Weapons.FAB_50)
+        OFAB_100_120___100_kg_GP_Bomb_LD = (4, Weapons.OFAB_100_120___100_kg_GP_Bomb_LD)
+        FAB_100_x_4 = (4, Weapons.FAB_100_x_4)
         OFAB_250_270___250_kg_GP_Bomb_LD = (4, Weapons.OFAB_250_270___250_kg_GP_Bomb_LD)
-        B_8V20A_CM = (4, Weapons.B_8V20A_CM)
-        B_8V20A_OM = (4, Weapons.B_8V20A_OM)
-        B_8M1___20_S_8OFP2 = (4, Weapons.B_8M1___20_S_8OFP2)
-        # ERRR B-8V20A - 20 S-8OFP2
-        FAB_100M = (4, Weapons.FAB_100M)
-        UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
-            4,
-            Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
-        )
+        FAB_500M_62___500_kg_GP_Bomb_LD = (4, Weapons.FAB_500M_62___500_kg_GP_Bomb_LD)
         APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM = (
             4,
             Weapons.APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM,
@@ -1347,34 +1391,41 @@ class vwv_mig21mf(PlaneType):
             4,
             Weapons.APU_13U_2_with_R_3S__AA_2_Atoll_B____IR_AAM,
         )
-        RS2US___AAM__beam_rider = (4, Weapons.RS2US___AAM__beam_rider)
+        UB_16UM___16_S_5M = (4, Weapons.UB_16UM___16_S_5M)
+        UB_32M___32_S_5M = (4, Weapons.UB_32M___32_S_5M)
+        S_24A__21____180_kg__cumulative_unguided_rocket = (
+            4,
+            Weapons.S_24A__21____180_kg__cumulative_unguided_rocket,
+        )
+        S_24B__21____180_kg__fragmented_unguided_rocket = (
+            4,
+            Weapons.S_24B__21____180_kg__fragmented_unguided_rocket,
+        )
+        APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM = (
+            4,
+            Weapons.APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM,
+        )
+        APU_60_2M_with_2_x_R_60__AA_8_Aphid____IR_AAM_ = (
+            4,
+            Weapons.APU_60_2M_with_2_x_R_60__AA_8_Aphid____IR_AAM_,
+        )
 
     class Pylon5:
-        FAB_50 = (5, Weapons.FAB_50)
+        OFAB_100_120___100_kg_GP_Bomb_LD = (5, Weapons.OFAB_100_120___100_kg_GP_Bomb_LD)
         OFAB_250_270___250_kg_GP_Bomb_LD = (5, Weapons.OFAB_250_270___250_kg_GP_Bomb_LD)
-        B_8V20A_CM = (5, Weapons.B_8V20A_CM)
-        B_8V20A_OM = (5, Weapons.B_8V20A_OM)
-        B_8M1___20_S_8OFP2 = (5, Weapons.B_8M1___20_S_8OFP2)
-        # ERRR B-8V20A - 20 S-8OFP2
-        FAB_100M = (5, Weapons.FAB_100M)
-        UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod = (
-            5,
-            Weapons.UPK_23_250___2_x_23mm__GSh_23L_Autocannon_Pod,
-        )
-        Fuel_Tank_490_L_Central__21_ = (5, Weapons.Fuel_Tank_490_L_Central__21_)
         APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM = (
             5,
             Weapons.APU_13MT_with_R_13M__AA_2_Atoll_D____IR_AAM,
-        )
-        APU_13U_2_with_R_3R__AA_2_Atoll_C____Semi_Active_AAM = (
-            5,
-            Weapons.APU_13U_2_with_R_3R__AA_2_Atoll_C____Semi_Active_AAM,
         )
         APU_13U_2_with_R_3S__AA_2_Atoll_B____IR_AAM = (
             5,
             Weapons.APU_13U_2_with_R_3S__AA_2_Atoll_B____IR_AAM,
         )
-        RS2US___AAM__beam_rider = (5, Weapons.RS2US___AAM__beam_rider)
+        UB_16UM___16_S_5M = (5, Weapons.UB_16UM___16_S_5M)
+        APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM = (
+            5,
+            Weapons.APU_60_1M_with_R_60__AA_8_Aphid____IR_AAM,
+        )
 
     class Pylon6:
         SPRD_99 = (6, Weapons.SPRD_99)
@@ -1547,11 +1598,8 @@ class vwv_o_1(PlaneType):
 
     pylons: Set[int] = {1, 2, 3, 4}
 
-    tasks = [task.AFAC, task.CAS, task.Reconnaissance]
+    tasks = [task.AFAC, task.CAS, task.Reconnaissance, task.Transport]
     task_default = task.AFAC
-
-
-## SHIPS
 
 
 @shipmod
@@ -1595,8 +1643,8 @@ class USS_New_Jersey(unittype.ShipType):
     helicopter_num = 1
     parking = 1
     detection_range = 130000
-    threat_range = 14630
-    air_weapon_dist = 14630
+    threat_range = 16642
+    air_weapon_dist = 16642
 
 
 @shipmod
@@ -1606,21 +1654,21 @@ class USS_Oklahoma_City(unittype.ShipType):
     plane_num = 0
     helicopter_num = 1
     parking = 1
-    detection_range = 130000
-    threat_range = 14630
-    air_weapon_dist = 14630
+    detection_range = 480000
+    threat_range = 160000
+    air_weapon_dist = 160000
 
 
 @shipmod
 class USS_Bon_Homme_Richard(unittype.ShipType):
     id = "USS Bon Homme Richard"
     name = "[VWV] CVA-31 Bon Homme Richard"
-    plane_num = 8
+    plane_num = 40
     helicopter_num = 8
     parking = 2
     detection_range = 28000
-    threat_range = 15000
-    air_weapon_dist = 15000
+    threat_range = 16642
+    air_weapon_dist = 16642
 
 
 @shipmod
@@ -1631,8 +1679,8 @@ class Essex_SCB125(unittype.ShipType):
     helicopter_num = 8
     parking = 2
     detection_range = 28000
-    threat_range = 15000
-    air_weapon_dist = 15000
+    threat_range = 16642
+    air_weapon_dist = 16642
 
 
 @shipmod
@@ -1654,9 +1702,9 @@ class USS_Enterprise_1969(unittype.ShipType):
     plane_num = 36
     helicopter_num = 12
     parking = 4
-    detection_range = 50000
-    threat_range = 25000
-    air_weapon_dist = 25000
+    detection_range = 250000
+    threat_range = 27000
+    air_weapon_dist = 27000
 
 
 @shipmod
@@ -1676,17 +1724,8 @@ class USS_Mullany(unittype.ShipType):
     id = "USS Mullany"
     name = "[VWV] DD-528 USS Mullany"
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
-
-
-@shipmod
-class USS_The_Sullivans(unittype.ShipType):
-    id = "USS The Sullivans"
-    name = "[VWV] DD-537 USS The Sullivans"
-    detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 16642
+    air_weapon_dist = 16642
 
 
 @shipmod
@@ -1697,8 +1736,8 @@ class USS_Sumner(unittype.ShipType):
     helicopter_num = 1
     parking = 1
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 16642
+    air_weapon_dist = 16642
 
 
 @shipmod
@@ -1709,17 +1748,8 @@ class USS_Laffey(unittype.ShipType):
     helicopter_num = 1
     parking = 1
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
-
-
-@shipmod
-class USS_Maddox(unittype.ShipType):
-    id = "USS Maddox"
-    name = "[VWV] DD-731 USS Maddox"
-    detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 16642
+    air_weapon_dist = 16642
 
 
 @shipmod
@@ -1727,8 +1757,8 @@ class USS_Forrest_Sherman(unittype.ShipType):
     id = "USS Forrest Sherman"
     name = "[VWV] DD-931 USS Forrest Sherman"
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 15728
+    air_weapon_dist = 15728
 
 
 @shipmod
@@ -1736,8 +1766,8 @@ class USS_Bigelow(unittype.ShipType):
     id = "USS Bigelow"
     name = "[VWV] DD-942 USS Bigelow"
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 15728
+    air_weapon_dist = 15728
 
 
 @shipmod
@@ -1748,8 +1778,8 @@ class USS_Knox(unittype.ShipType):
     helicopter_num = 1
     parking = 1
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 14155
+    air_weapon_dist = 14155
 
 
 @shipmod
@@ -1760,8 +1790,8 @@ class USS_Gray(unittype.ShipType):
     helicopter_num = 1
     parking = 1
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
+    threat_range = 27000
+    air_weapon_dist = 27000
 
 
 @shipmod
@@ -1772,32 +1802,8 @@ class USS_Kirk(unittype.ShipType):
     helicopter_num = 1
     parking = 1
     detection_range = 45000
-    threat_range = 18650
-    air_weapon_dist = 18650
-
-
-@shipmod
-class IX514_Unarmed(unittype.ShipType):
-    id = "[VWV] IX514 (unarmed)"
-    name = "[VWV] IX514 (unarmed)"
-    plane_num = 0
-    helicopter_num = 1
-    parking = 1
-    detection_range = 5000
-    threat_range = 3000
-    air_weapon_dist = 3000
-
-
-@shipmod
-class IX514(unittype.ShipType):
-    id = "[VWV]IX514"
-    name = "[VWV] IX514"
-    plane_num = 0
-    helicopter_num = 1
-    parking = 1
-    detection_range = 5000
-    threat_range = 3000
-    air_weapon_dist = 3000
+    threat_range = 14155
+    air_weapon_dist = 14155
 
 
 @shipmod
@@ -1827,9 +1833,6 @@ class vap_us_seafloat(unittype.ShipType):
     detection_range = 0
     threat_range = 0
     air_weapon_dist = 0
-
-
-## HELICOPTERS
 
 
 @helicoptermod
@@ -1925,183 +1928,6 @@ class vwv_ch46d_late(HelicopterType):
     task_default = task.Transport
 
 
-## FORTIFICATIONS (Buildings)
-# These are static objects that don't require specific decorators like shipmod
-# They are part of the static environment and are handled as static objects
-class vwv_bdg_indohut1(unittype.StaticType):
-    id = "vwv_bdg_indohut1"
-    name = "[VWV] Indochina Hut High"
-    shape_name = (
-        "vwv_bdg_indohut1"  # This would need to be determined from the actual model
-    )
-    rate = 100
-
-
-class vwv_bdg_indohut2(unittype.StaticType):
-    id = "vwv_bdg_indohut2"
-    name = "[VWV] Indochina Hut Low"
-    shape_name = "vwv_bdg_indohut2"
-    rate = 100
-
-
-class vwv_bdg_guardTower(unittype.StaticType):
-    id = "vwv_bdg_guardTower"
-    name = "[VWV] Guard Tower"
-    shape_name = "vwv_bdg_guardTower"
-    rate = 100
-
-
-class vwv_bdg_usWatchTower(unittype.StaticType):
-    id = "vwv_bdg_usWatchTower"
-    name = "[VWV] US Watch Tower"
-    shape_name = "vwv_bdg_usWatchTower"
-    rate = 100
-
-
-class vwv_bdg_usBarrelGasoline(unittype.StaticType):
-    id = "vwv_bdg_usBarrelGasoline"
-    name = "[VWV] US Barrel Gasoline"
-    shape_name = "vwv_bdg_usBarrelGasoline"
-    rate = 100
-
-
-class vwv_bdg_usBarrelGasoline2(unittype.StaticType):
-    id = "vwv_bdg_usBarrelGasoline2"
-    name = "[VWV] US Barrel Gasoline 2"
-    shape_name = "vwv_bdg_usBarrelGasoline2"
-    rate = 100
-
-
-class vwv_bdg_usBarrelGasolineSpigot(unittype.StaticType):
-    id = "vwv_bdg_usBarrelGasolineSpigot"
-    name = "[VWV] US Barrel Gasoline Spigot"
-    shape_name = "vwv_bdg_usBarrelGasolineSpigot"
-    rate = 100
-
-
-class vwv_bdg_usBarrelMotorfuel(unittype.StaticType):
-    id = "vwv_bdg_usBarrelMotorfuel"
-    name = "[VWV] US Barrel Motor Fuel"
-    shape_name = "vwv_bdg_usBarrelMotorfuel"
-    rate = 100
-
-
-class vwv_bdg_usBarrelWastefuel(unittype.StaticType):
-    id = "vwv_bdg_usBarrelWastefuel"
-    name = "[VWV] US Barrel Waste Fuel"
-    shape_name = "vwv_bdg_usBarrelWastefuel"
-    rate = 100
-
-
-class vwv_bdg_usBarrelWasteoil(unittype.StaticType):
-    id = "vwv_bdg_usBarrelWasteoil"
-    name = "[VWV] US Barrel Waste Oil"
-    shape_name = "vwv_bdg_usBarrelWasteoil"
-    rate = 100
-
-
-class vwv_bdg_usBoomgate(unittype.StaticType):
-    id = "vwv_bdg_usBoomgate"
-    name = "[VWV] US Boomgate"
-    shape_name = "vwv_bdg_usBoomgate"
-    rate = 100
-
-
-class vwv_bdg_usConnex(unittype.StaticType):
-    id = "vwv_bdg_usConnex"
-    name = "[VWV] US Connex (half)"
-    shape_name = "vwv_bdg_usConnex"
-    rate = 100
-
-
-class vwv_bdg_usBarbedWire(unittype.StaticType):
-    id = "vwv_bdg_usBarbedWire"
-    name = "[VWV] US Barbed Wire (1)"
-    shape_name = "vwv_bdg_usBarbedWire"
-    rate = 100
-
-
-class vwv_bdg_usBarbedWireOpen(unittype.StaticType):
-    id = "vwv_bdg_usBarbedWireOpen"
-    name = "[VWV] US Barbed Wire Open (2)"
-    shape_name = "vwv_bdg_usBarbedWireOpen"
-    rate = 100
-
-
-class vwv_bdg_usBarbedWireOpen20(unittype.StaticType):
-    id = "vwv_bdg_usBarbedWireOpen20"
-    name = "[VWV] US Barbed Wire Open (20)"
-    shape_name = "vwv_bdg_usBarbedWireOpen20"
-    rate = 100
-
-
-class vwv_bdg_usGuardHouse(unittype.StaticType):
-    id = "vwv_bdg_usGuardHouse"
-    name = "[VWV] US Guard House"
-    shape_name = "vwv_bdg_usGuardHouse"
-    rate = 100
-
-
-class vwv_bdg_usMarsdenMat(unittype.StaticType):
-    id = "vwv_bdg_usMarsdenMat"
-    name = "[VWV] US Marsden Mat"
-    shape_name = "vwv_bdg_usMarsdenMat"
-    rate = 100
-
-
-class vwv_bdg_usRevetment(unittype.StaticType):
-    id = "vwv_bdg_usRevetment"
-    name = "[VWV] US Revetment"
-    shape_name = "vwv_bdg_usRevetment"
-    rate = 100
-
-
-class vwv_bdg_usHangar(unittype.StaticType):
-    id = "vwv_bdg_usHangar"
-    name = "[VWV] US Hangar"
-    shape_name = "vwv_bdg_usHangar"
-    rate = 100
-
-
-class vwv_bdg_usBarrack(unittype.StaticType):
-    id = "vwv_bdg_usBarrack"
-    name = "[VWV] US Barrack"
-    shape_name = "vwv_bdg_usBarrack"
-    rate = 100
-
-
-class VAP_FARP_1(unittype.StaticType):
-    id = "VAP FARP 1"
-    name = "VAP FARP 1"
-    shape_name = "vap_us_farp_1"
-    category = "Heliports"
-    rate = 100
-
-
-class VAP_FARP_2(unittype.StaticType):
-    id = "VAP FARP 2"
-    name = "VAP FARP 2"
-    shape_name = "vap_us_farp_2"
-    category = "Heliports"
-    rate = 100
-
-
-class VAP_FARP_3(unittype.StaticType):
-    id = "VAP FARP 3"
-    name = "VAP FARP 3"
-    shape_name = "vap_us_farp_3"
-    category = "Heliports"
-    rate = 100
-
-
-class VAP_FARP_4(unittype.StaticType):
-    id = "VAP FARP 4"
-    name = "VAP FARP 4"
-    shape_name = "vap_us_farp_4"
-    category = "Heliports"
-    rate = 100
-
-
 @planemod
 class vwv_crusader_np(PlaneType):
     id = "vwv_crusader_np"
@@ -2118,7 +1944,7 @@ class vwv_crusader_np(PlaneType):
     category = "Interceptor"  # {78EFB7A2-FD52-4b57-A6A6-3BF0E1D6555F}
     radio_frequency = 127.5
 
-    category = "Interceptor"  # {78EFB7A2-FD52-4b57-A6A6-3BF0E1D6555F}
+    livery_name = "VWV_CRUSADER_NP"  # from type
 
     class Pylon2:
         AIM_9B_Sidewinder_IR_AAM = (2, Weapons.AIM_9B_Sidewinder_IR_AAM)
@@ -2170,9 +1996,6 @@ class vwv_ec_121(PlaneType):
     tasks = [task.AWACS, task.Transport]
     task_default = task.AWACS
 
-    tasks = [task.AWACS, task.Transport]
-    task_default = task.AWACS
-
 
 @planemod
 class vwv_l_1049(PlaneType):
@@ -2191,9 +2014,6 @@ class vwv_l_1049(PlaneType):
     tasks = [task.Transport]
     task_default = task.Transport
 
-    tasks = [task.Transport]
-    task_default = task.Transport
-
 
 @planemod
 class vwv_rf101b(PlaneType):
@@ -2208,20 +2028,21 @@ class vwv_rf101b(PlaneType):
     charge_total = 0
     chaff_charge_size = 0
     flare_charge_size = 0
-    category = "Reconnaissance"  # {78EFB7A2-FD52-4b57-A6A6-3BF0E1D6555F}
+    category = "Interceptor"  # {78EFB7A2-FD52-4b57-A6A6-3BF0E1D6555F}
     radio_frequency = 127.5
 
     livery_name = "VWV_RF101B"  # from type
 
     pylons: Set[int] = set()
 
-    tasks = [task.Reconnaissance, task.AFAC, task.CAS]
+    tasks = [task.Reconnaissance]
     task_default = task.Reconnaissance
 
 
 @planemod
 class vwv_a_37_dragonfly(PlaneType):
     id = "a_37_dragonfly"
+    flyable = True
     height = 2.7
     width = 10.93
     length = 8.92
@@ -2250,10 +2071,6 @@ class vwv_a_37_dragonfly(PlaneType):
             2,
             Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_1_HE,
         )
-        LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT = (
-            2,
-            Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT,
-        )
 
     class Pylon3:
         Mk_82___500lb_GP_Bomb_LD = (3, Weapons.Mk_82___500lb_GP_Bomb_LD)
@@ -2262,10 +2079,6 @@ class vwv_a_37_dragonfly(PlaneType):
         LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_1_HE = (
             3,
             Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_1_HE,
-        )
-        LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT = (
-            3,
-            Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT,
         )
 
     class Pylon4:
@@ -2294,10 +2107,6 @@ class vwv_a_37_dragonfly(PlaneType):
             6,
             Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_1_HE,
         )
-        LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT = (
-            6,
-            Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT,
-        )
 
     class Pylon7:
         Mk_82___500lb_GP_Bomb_LD = (7, Weapons.Mk_82___500lb_GP_Bomb_LD)
@@ -2307,11 +2116,6 @@ class vwv_a_37_dragonfly(PlaneType):
             7,
             Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_1_HE,
         )
-        LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT = (
-            7,
-            Weapons.LAU_131___7_x_UnGd_Rkts__70_mm_Hydra_70_Mk_5_HEAT,
-        )
-        AIM_9B_Sidewinder_IR_AAM = (7, Weapons.AIM_9B_Sidewinder_IR_AAM)
 
     class Pylon8:
         Mk_82___500lb_GP_Bomb_LD = (8, Weapons.Mk_82___500lb_GP_Bomb_LD)
@@ -2371,10 +2175,10 @@ class uh2a(HelicopterType):
     livery_name = "UH2A"  # from livery_entry
 
     class Pylon1:
-        SH2F_Fuel_Tank_120_gallons_R = (1, Weapons.SH2F_Fuel_Tank_120_gallons_R)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_R = (1, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_R)
 
     class Pylon2:
-        SH2F_Fuel_Tank_120_gallons_L = (2, Weapons.SH2F_Fuel_Tank_120_gallons_L)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_L = (2, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_L)
 
     pylons: Set[int] = {1, 2}
 
@@ -2415,10 +2219,10 @@ class uh2b(HelicopterType):
     livery_name = "UH2B"  # from livery_entry
 
     class Pylon1:
-        SH2F_Fuel_Tank_120_gallons_R = (1, Weapons.SH2F_Fuel_Tank_120_gallons_R)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_R = (1, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_R)
 
     class Pylon2:
-        SH2F_Fuel_Tank_120_gallons_L = (2, Weapons.SH2F_Fuel_Tank_120_gallons_L)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_L = (2, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_L)
 
     pylons: Set[int] = {1, 2}
 
@@ -2459,10 +2263,10 @@ class uh2c(HelicopterType):
     livery_name = "UH2C"  # from livery_entry
 
     class Pylon1:
-        SH2F_Fuel_Tank_120_gallons_R = (1, Weapons.SH2F_Fuel_Tank_120_gallons_R)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_R = (1, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_R)
 
     class Pylon2:
-        SH2F_Fuel_Tank_120_gallons_L = (2, Weapons.SH2F_Fuel_Tank_120_gallons_L)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_L = (2, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_L)
 
     pylons: Set[int] = {1, 2}
 
@@ -2485,6 +2289,7 @@ class sh2f(HelicopterType):
     }
 
     class Properties:
+
         class FoldRotor:
             id = "FoldRotor"
 
@@ -2502,13 +2307,13 @@ class sh2f(HelicopterType):
     livery_name = "SH2F"  # from livery_entry
 
     class Pylon1:
-        SH2F_MAD = (1, Weapons.SH2F_MAD)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_MAD = (1, WeaponsVWV.SH2F_MAD)
 
     class Pylon2:
-        SH2F_Fuel_Tank_120_gallons_R = (2, Weapons.SH2F_Fuel_Tank_120_gallons_R)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_R = (2, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_R)
 
     class Pylon3:
-        SH2F_Fuel_Tank_120_gallons_L = (3, Weapons.SH2F_Fuel_Tank_120_gallons_L)  # type: ignore[reportAttributeAccessIssue]
+        SH2F_Fuel_Tank_120_gallons_L = (3, WeaponsVWV.SH2F_Fuel_Tank_120_gallons_L)
 
     class Pylon4:
         DIS_mk46torp = (4, Weapons.DIS_mk46torp)
@@ -2574,204 +2379,6 @@ class vap_zis_150_aa(unittype.VehicleType):
 
 
 @vehiclemod
-class vap_us_hooch_LP(unittype.VehicleType):
-    id = "vap_us_hooch_LP"
-    name = "VAP US Hooch Low Poly"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_ammo_50cal_line(unittype.VehicleType):
-    id = "vap_ammo_50cal_line"
-    name = "VAP US Ammo 50Cal Line"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_ammo_50cal_pack(unittype.VehicleType):
-    id = "vap_ammo_50cal_pack"
-    name = "VAP US Ammo 50Cal Pack"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_barrels_line(unittype.VehicleType):
-    id = "vap_barrels_line"
-    name = "VAP Barrels Line"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_barrels(unittype.VehicleType):
-    id = "vap_barrels"
-    name = "VAP Barrels Pack"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_ammo_box_pile(unittype.VehicleType):
-    id = "vap_ammo_box_pile"
-    name = "VAP Ammo Box Pile"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_ammo_box_wood_long(unittype.VehicleType):
-    id = "vap_ammo_box_wood_long"
-    name = "VAP Ammo Box Long"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_ammo_box_wood_small(unittype.VehicleType):
-    id = "vap_ammo_box_wood_small"
-    name = "VAP Ammo Box Small"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_barrel_red(unittype.VehicleType):
-    id = "vap_barrel_red"
-    name = "VAP Barrel Red"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_barrel_green(unittype.VehicleType):
-    id = "vap_barrel_green"
-    name = "VAP Barrel Green"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_mre_boxes(unittype.VehicleType):
-    id = "vap_mre_boxes"
-    name = "VAP US MRE Boxes"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_mixed_cargo_1(unittype.VehicleType):
-    id = "vap_mixed_cargo_1"
-    name = "VAP US Mixed Cargo 1"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_mixed_cargo_2(unittype.VehicleType):
-    id = "vap_mixed_cargo_2"
-    name = "VAP US Mixed Cargo 2"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_watchtower(unittype.VehicleType):
-    id = "vap_watchtower"
-    name = "VAP Vietcong Watchtower"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_house_high(unittype.VehicleType):
-    id = "vap_house_high"
-    name = "VAP Bamboo House High"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_house_long(unittype.VehicleType):
-    id = "vap_house_long"
-    name = "VAP Bamboo House Long"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_house_small(unittype.VehicleType):
-    id = "vap_house_small"
-    name = "VAP Bamboo House Small"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_house_T(unittype.VehicleType):
-    id = "vap_house_T"
-    name = "VAP Bamboo House T-Shape"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_house_tiny(unittype.VehicleType):
-    id = "vap_house_tiny"
-    name = "VAP Bamboo House Tiny"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_house1(unittype.VehicleType):
-    id = "vap_house1"
-    name = "VAP Bamboo House"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_us_hooch_radio(unittype.VehicleType):
-    id = "vap_us_hooch_radio"
-    name = "VAP US Hooch Radio"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
-class vap_us_hooch_closed(unittype.VehicleType):
-    id = "vap_us_hooch_closed"
-    name = "VAP US Hooch Closed"
-    detection_range = 0
-    threat_range = 0
-    air_weapon_dist = 0
-
-
-@vehiclemod
 class vap_vc_bunker_single(unittype.VehicleType):
     id = "vap_vc_bunker_single"
     name = "VAP VC Bunker"
@@ -2787,15 +2394,6 @@ class vap_vc_mg_nest(unittype.VehicleType):
     detection_range = 1000
     threat_range = 550
     air_weapon_dist = 550
-
-
-@vehiclemod
-class vap_vc_tunnel(unittype.VehicleType):
-    id = "vap_vc_tunnel"
-    name = "VAP VC Tunnel"
-    detection_range = 500
-    threat_range = 500
-    air_weapon_dist = 500
 
 
 @vehiclemod
@@ -2873,7 +2471,7 @@ class _vap_loudspeakersVietnam(unittype.VehicleType):
 @vehiclemod
 class vap_vc_zil(unittype.VehicleType):
     id = "vap_vc_zil"
-    name = "VAP VC Zil 130 Armed"
+    name = "VAP VC Zil 130"
     detection_range = 750
     threat_range = 500
     air_weapon_dist = 500
@@ -2888,39 +2486,246 @@ class vap_vc_bicycle_ak(unittype.VehicleType):
     air_weapon_dist = 1500
 
 
-@cargomod
-class vwv_cgo_usConex(unittype.StaticType):
-    id = "vwv_cgo_usConex"
-    name = "[VWV] US Conex (half), Cargo"
-    shape_name = "vwv_us_connex"
-    category = "Cargos"
-    rate = 10
-    can_cargo = True
+@planemod
+class vwv_b_57g(PlaneType):
+    id = "vwv_b-57g"
+    height = 4.7
+    width = 19.2
+    length = 21.29
+    fuel_max = 5500
+    max_speed = 864
+
+    livery_name = "VWV_B-57G"  # from type
+
+    class Pylon1:
+        Mk_82___500lb_GP_Bomb_LD = (1, Weapons.Mk_82___500lb_GP_Bomb_LD)
+        GBU_12___500lb_Laser_Guided_Bomb = (1, Weapons.GBU_12___500lb_Laser_Guided_Bomb)
+        M36___100lb_Incendiary_Bomb_LD = (1, WeaponsVWV.M36___100lb_Incendiary_Bomb_LD)
+        _2_x_M36___100lb_Incendiary_Bomb_LD = (
+            1,
+            WeaponsVWV._2_x_M36___100lb_Incendiary_Bomb_LD,
+        )
+
+    # ERRR <CLEAN>
+
+    class Pylon2:
+        Mk_82___500lb_GP_Bomb_LD = (2, Weapons.Mk_82___500lb_GP_Bomb_LD)
+        GBU_12___500lb_Laser_Guided_Bomb = (2, Weapons.GBU_12___500lb_Laser_Guided_Bomb)
+        M36___100lb_Incendiary_Bomb_LD = (2, WeaponsVWV.M36___100lb_Incendiary_Bomb_LD)
+        _2_x_M36___100lb_Incendiary_Bomb_LD = (
+            2,
+            WeaponsVWV._2_x_M36___100lb_Incendiary_Bomb_LD,
+        )
+
+    # ERRR <CLEAN>
+
+    class Pylon3:
+        Mk_82___500lb_GP_Bomb_LD = (3, Weapons.Mk_82___500lb_GP_Bomb_LD)
+        GBU_12___500lb_Laser_Guided_Bomb = (3, Weapons.GBU_12___500lb_Laser_Guided_Bomb)
+        M36___100lb_Incendiary_Bomb_LD = (3, WeaponsVWV.M36___100lb_Incendiary_Bomb_LD)
+        _2_x_M36___100lb_Incendiary_Bomb_LD = (
+            3,
+            WeaponsVWV._2_x_M36___100lb_Incendiary_Bomb_LD,
+        )
+
+    # ERRR <CLEAN>
+
+    class Pylon4:
+        Mk_82___500lb_GP_Bomb_LD = (4, Weapons.Mk_82___500lb_GP_Bomb_LD)
+        GBU_12___500lb_Laser_Guided_Bomb = (4, Weapons.GBU_12___500lb_Laser_Guided_Bomb)
+        M36___100lb_Incendiary_Bomb_LD = (4, WeaponsVWV.M36___100lb_Incendiary_Bomb_LD)
+        _2_x_M36___100lb_Incendiary_Bomb_LD = (
+            4,
+            WeaponsVWV._2_x_M36___100lb_Incendiary_Bomb_LD,
+        )
+
+    # ERRR <CLEAN>
+
+    class Pylon5:
+        _6_x_Mk_82___500lb_GP_Bomb_LD = (5, WeaponsVWV._6_x_Mk_82___500lb_GP_Bomb_LD)
+        _6_x_GBU_12___500lb_Laser_Guided_Bomb = (
+            5,
+            WeaponsVWV._6_x_GBU_12___500lb_Laser_Guided_Bomb,
+        )
+        _6_x_M36___100lb_Incendiary_Bomb_LD = (
+            5,
+            WeaponsVWV._6_x_M36___100lb_Incendiary_Bomb_LD,
+        )
+
+    # ERRR <CLEAN>
+
+    pylons: Set[int] = {1, 2, 3, 4, 5}
+
+    tasks = [task.GroundAttack, task.CAS, task.RunwayAttack, task.Reconnaissance]
+    task_default = task.GroundAttack
 
 
-@cargomod
-class vwv_cgo_usBlu82C130(unittype.StaticType):
-    id = "vwv_cgo_usBlu82C130"
-    name = "[VWV] US blu82 for C130, Cargo"
-    shape_name = "vwv_us_blu82_c130"
-    category = "Cargos"
-    rate = 10
-    can_cargo = True
+@shipmod
+class AD_30_Solon_Turman(unittype.ShipType):
+    id = "AD-30 Solon Turman"
+    name = "[VWV] AD-30 Solon Turman"
+    helicopter_num = 2
+    parking = 1
+    detection_range = 15000
+    threat_range = 13000
+    air_weapon_dist = 13000
 
 
-class vwv_farp_marsdenmat(unittype.StaticType):
-    id = "vwv_farp_marsdenmat"
-    name = "[VWV] Marsden Mat"
-    shape_name = "vwv_us_marsdenmat"
-    category = "Heliports"
-    rate = 100
+@shipmod
+class SAMPAN_CANOPY(unittype.ShipType):
+    id = "SAMPAN_CANOPY"
+    name = "[VWV] Sampan, Canopy"
+    detection_range = 0
+    threat_range = 0
+    air_weapon_dist = 0
 
 
-@cargomod
-class vap_oh6_cargo(unittype.StaticType):
-    id = "vap_oh6_cargo"
-    name = "VAP OH-6 Cargo"
-    shape_name = "vap_oh6_cargo"
-    category = "Cargos"
-    rate = 100
-    can_cargo = True
+@shipmod
+class SAMPAN_COVERED(unittype.ShipType):
+    id = "SAMPAN_COVERED"
+    name = "[VWV] Sampan, Covered"
+    detection_range = 0
+    threat_range = 0
+    air_weapon_dist = 0
+
+
+@shipmod
+class USNS_Card(unittype.ShipType):
+    id = "USNS Card"
+    name = "[VWV] T-AKV-40 USNS Card"
+    plane_num = 3
+    helicopter_num = 3
+    parking = 3
+    detection_range = 45000
+    threat_range = 18650
+    air_weapon_dist = 18650
+
+
+@shipmod
+class USS_Bradley_1969(unittype.ShipType):
+    id = "USS Bradley 1969"
+    name = "[VWV] DE-1041 USS Bradley 1969"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 296000
+    threat_range = 16642
+    air_weapon_dist = 16642
+
+
+@shipmod
+class USS_Brooke_1969(unittype.ShipType):
+    id = "USS Brooke 1969"
+    name = "[VWV] DEG-1 USS Brooke 1969"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 296000
+    threat_range = 29630
+    air_weapon_dist = 29630
+
+
+@shipmod
+class USS_Epperson(unittype.ShipType):
+    id = "USS Epperson"
+    name = "[VWV] DD-719 USS Epperson"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 45000
+    threat_range = 16642
+    air_weapon_dist = 16642
+
+
+@shipmod
+class USS_Everett_F_Larson(unittype.ShipType):
+    id = "USS Everett F Larson"
+    name = "[VWV] DD-830 USS Everett F. Larson"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 45000
+    threat_range = 16642
+    air_weapon_dist = 16642
+
+
+@shipmod
+class USS_Maddox_T(unittype.ShipType):
+    id = "USS Maddox T"
+    name = "[VWV] DD-731 USS Maddox Tonkin Incident"
+    detection_range = 45000
+    threat_range = 16642
+    air_weapon_dist = 16642
+
+
+@shipmod
+class USS_Radford(unittype.ShipType):
+    id = "USS Radford"
+    name = "[VWV] DD-446 USS Radford"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 45000
+    threat_range = 16642
+    air_weapon_dist = 16642
+
+
+@shipmod
+class USS_Sacramento_1968(unittype.ShipType):
+    id = "USS Sacramento 1968"
+    name = "[VWV] AOE-1 USS Sacramento"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 130000
+    threat_range = 14630
+    air_weapon_dist = 14630
+
+
+@shipmod
+class USS_Sample_1969(unittype.ShipType):
+    id = "USS Sample 1969"
+    name = "[VWV] DE-1048 USS Sample 1969"
+    plane_num = 0
+    helicopter_num = 1
+    parking = 1
+    detection_range = 296000
+    threat_range = 16642
+    air_weapon_dist = 16642
+
+
+@shipmod
+class sampan_covered_ak47(unittype.ShipType):
+    id = "sampan_covered_ak47"
+    name = "[VWV] Sampan, Covered, AK47"
+    detection_range = 0
+    threat_range = 0
+    air_weapon_dist = 0
+
+
+@shipmod
+class sampan_open(unittype.ShipType):
+    id = "sampan_open"
+    name = "[VWV] Sampan"
+    detection_range = 0
+    threat_range = 0
+    air_weapon_dist = 0
+
+
+@shipmod
+class sampan_open_box(unittype.ShipType):
+    id = "sampan_open_box"
+    name = "[VWV] Sampan, Open, Ammo Box"
+    detection_range = 0
+    threat_range = 0
+    air_weapon_dist = 0
+
+
+@vehiclemod
+class VWV_DSHK_HMG(unittype.VehicleType):
+    id = "VWV_DSHK_HMG"
+    name = "[VWV] DShK HMG"
+    detection_range = 5000
+    threat_range = 1800
+    air_weapon_dist = 1800
+    eplrs = True
