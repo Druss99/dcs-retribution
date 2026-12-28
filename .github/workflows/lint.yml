@@ -37,3 +37,4 @@ jobs:
 
       - name: mypy
         uses: ./.github/actions/mypy
+# Fork test only: a workflow-file change for checking that Actions can move refs past it.
